@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>말씀 원고 관리</title>
+<link rel="stylesheet" href="fonts/pretendard.css">
+<link rel="stylesheet" href="fonts/gowun-batang.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="gate.css">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<meta name="theme-color" content="#f7f5fc">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="말씀 원고">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+</head>
+<body>
+<div class="gate" id="gate" hidden>
+  <div class="gbox">
+    <div class="glogo"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="6" width="10.5" height="20" rx="2.6" fill="#bfe8d4"/><rect x="16.5" y="6" width="10.5" height="20" rx="2.6" fill="#c9dcf7"/></svg><div><p class="gapp">말씀 원고</p><h1 id="gTitle">로그인</h1></div></div>
+    <form id="gForm" autocomplete="on">
+      <label>이메일<input id="gEmail" type="email" autocomplete="username" inputmode="email" required></label>
+      <label>비밀번호<input id="gPass" type="password" autocomplete="current-password" minlength="8" required></label>
+      <button class="gbtn" id="gGo" type="submit">로그인</button>
+    </form>
+    <p class="gmsg" id="gMsg" role="status" aria-live="polite"></p>
+    <button type="button" class="glink" id="gSwitch">처음이에요 (계정 만들기)</button>
+    <p class="gnote">원고 글과 모임 정보는 본인 계정으로만 읽고 쓸 수 있어요. 한 번 로그인하면 이 기기에서는 계속 로그인돼 있어요.</p>
+  </div>
+</div>
+
+<div class="app">
+  <aside class="side" aria-label="메뉴">
+    <a class="brand" href="#home">
+      <span class="logo" aria-hidden="true"><svg viewBox="0 0 32 32"><rect x="3" y="5" width="12" height="22" rx="3" fill="#bfe8d4"/><rect x="17" y="5" width="12" height="22" rx="3" fill="#c9dcf7"/><path d="M16 7v20" stroke="#6d55c8" stroke-width="2.2" stroke-linecap="round"/><path d="M7 11h5M7 15h5M20 11h5M20 15h5" stroke="#2b2540" stroke-opacity=".45" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+      <span><b>말씀 원고</b><small id="brandSub">불러오는 중</small></span>
+    </a>
+    <nav class="nav" id="nav"></nav>
+    <label class="btn primary wide" for="files"><span class="ic" data-ic="upload"></span>원고 넣기</label>
+  </aside>
+
+  <main id="main">
+    <p class="banner" id="note" hidden></p>
+
+    <section class="view" id="v-home" aria-labelledby="h-home">
+      <header class="vhead hhead">
+        <div>
+          <h1 id="h-home">오늘</h1>
+          <p class="lead" id="homeLead">원고를 불러오는 중이에요</p>
+        </div>
+      </header>
+      <div id="homeEmpty" hidden></div>
+      <div id="homeBody" class="vstack hbody">
+        <section class="card prep hero" id="prepCard" aria-labelledby="h-prep">
+          <h2 id="h-prep">전할 말씀, 전에 했는지 확인</h2>
+          <form id="prepForm" class="form" autocomplete="off" role="search">
+            <div class="search big heroin"><span class="ic" data-ic="search"></span><input id="pTitle" aria-label="전할 말씀 제목" placeholder="전할 말씀 제목을 써 보세요" autocomplete="off" enterkeyhint="done"></div>
+          </form>
+          <div id="prepOut" class="prepout"></div>
+        </section>
+        <div class="cols hgrid">
+          <div class="vstack hleft">
+          <section class="card plancard" id="planCard" aria-labelledby="h-plan" hidden></section>
+          <section class="card minecard" id="mineCard" aria-labelledby="h-mine"></section>
+          <section class="card" id="nextCard" aria-labelledby="h-next">
+            <div class="cardhead"><h2 id="h-next">다음에 갈 모임</h2><span class="hint">보통 간격보다 오래된 순</span></div>
+            <div id="nextOut" class="nlist"></div>
+          </section>
+          </div>
+          <section class="card" id="recentCard" aria-labelledby="h-recent">
+            <div id="newIn" class="newin" hidden></div>
+            <div class="cardhead"><h2 id="h-recent">최근 전한 말씀</h2><a class="more" href="#library">모두 보기</a></div>
+            <div id="recent" class="rows"></div>
+            <a class="fillnote" id="fillNote" href="#add" hidden></a>
+          </section>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="view" id="v-plan" aria-labelledby="h-planv" hidden>
+      <header class="vhead"><div><h1 id="h-planv">준비하는 말씀</h1><p class="lead">같은 날 그 모임 원고가 들어오면 '전함'으로 이어져요.</p></div></header>
+      <section class="card">
+        <form id="planForm" class="form planform" autocomplete="off">
+          <label class="plf-t">제목<input id="plTitle" placeholder="예: 새해 첫 걸음" autocomplete="off" enterkeyhint="next"></label>
+          <label>모임<span class="sel"><select id="plMeet"></select></span></label>
+          <label>날짜<input type="date" id="plDate"></label>
+          <span class="plbtns"><button type="submit" class="btn primary" id="plSave">정해 두기</button><button type="button" class="btn ghost" id="plCancel" hidden>그만 고치기</button></span>
+          <label class="plf-new" id="plNewWrap" hidden>새 모임 이름<input id="plNew" placeholder="예: 남양주오남교회, 대학선교부 형제모임" autocomplete="off"></label>
+          <p class="hint plmsg" id="plMsg" role="status"></p>
+        </form>
+        <div id="plCheck" class="prepout"></div>
+      </section>
+      <div id="planOut" class="vstack plout"></div>
+    </section>
+
+    <section class="view" id="v-mine" aria-labelledby="h-minev" hidden>
+      <header class="vhead"><div><h1 id="h-minev">아직 안 전한 말씀</h1><p class="lead" id="mineLead"></p></div></header>
+      <section class="card">
+        <div class="mpickbox" id="minePick"></div>
+        <div class="chips minechips" id="mineChips" role="group" aria-label="모임으로 거르기"></div>
+        <div id="mineOut" class="mineout"></div>
+      </section>
+    </section>
+
+    <section class="view" id="v-year" aria-labelledby="h-year" hidden>
+      <header class="vhead"><div><h1 id="h-year">한 해</h1><p class="lead" id="yearLead">날마다 어디서 무엇을 전했는지 한 해를 한눈에 봐요.</p></div></header>
+      <section class="card mapcard">
+          <div class="cardhead">
+            <h2 id="mapTitle">한 해 말씀 지도</h2>
+            <div class="yearpick" id="mapYears"></div>
+          </div>
+          <div id="mapKey" class="seckey"></div>
+          <div id="yearMap" class="yearmap"></div>
+          <p class="hint maphint">칸 하나가 하루예요. 테두리가 진한 칸은 그날 두 편 이상 전한 날이에요. 달 이름을 누르면 그달 말씀 목록으로 가요.</p>
+          <div id="yearMonths" class="ymonths"></div>
+          <div id="yearFacts" class="yrev" hidden></div>
+        </section>
+    </section>
+
+    <section class="view" id="v-find" aria-labelledby="h-find" hidden>
+      <header class="vhead">
+        <div>
+          <h1 id="h-find">찾기</h1>
+          <p class="lead" id="findLead">제목, 모임, 날짜, 성경 구절, 원고 속 문장까지 한 칸에서 찾아요.</p>
+        </div>
+      </header>
+      <div class="search big findbox"><span class="ic" data-ic="search"></span><input type="search" id="qFind" placeholder="제목, 작년 12월, 잠 3:5, 초성도 돼요" aria-label="말씀 찾기" autocomplete="off" enterkeyhint="search"></div>
+      <div id="findOut" class="findout" aria-live="polite"></div>
+    </section>
+
+    <section class="view" id="v-meetings" aria-labelledby="h-meet" hidden>
+      <div id="meetList0" class="vstack">
+        <header class="vhead">
+          <div><h1 id="h-meet">모임</h1><p class="lead">모임마다 전한 말씀과 마지막으로 간 날이에요.</p></div>
+          <div class="search"><span class="ic" data-ic="search"></span><input type="search" id="qMeet" placeholder="모임 이름 찾기" aria-label="모임 이름 찾기" autocomplete="off"></div>
+        </header>
+        <div class="seg secseg" id="meetSecs" role="tablist" aria-label="구분"></div>
+        <div class="toolbar" id="meetTools" hidden></div>
+        <div id="meetOut"></div>
+      </div>
+      <div id="meetOne" class="vstack" hidden></div>
+    </section>
+
+    <section class="view" id="v-library" aria-labelledby="h-lib" hidden>
+      <header class="vhead">
+        <div><h1 id="h-lib">말씀</h1><p class="lead" id="libLead">연도, 제목, 본문으로 찾아보세요.</p></div>
+        <div class="search"><span class="ic" data-ic="search"></span><input type="search" id="qLib" placeholder="이 목록 거르기 (예: 요나, 561)" aria-label="말씀 목록 거르기" autocomplete="off"></div>
+      </header>
+      <div class="toolbar">
+        <div class="chips" id="libSecs" aria-label="구분"></div>
+        <div class="tools">
+          <label class="sel"><span class="sr">연도</span><select id="libYear"></select></label>
+          <div class="seg" id="libMode" aria-label="보기">
+            <button type="button" data-m="date">연도별</button><button type="button" data-m="title">제목별</button><button type="button" data-m="ref">본문별</button><button type="button" data-m="topic">주제별</button>
+          </div>
+          <label class="chk" id="libGroupWrap" title="같은 제목을 며칠 사이로 이어서 여러 모임에 전했으면 한 줄로 묶어요"><input type="checkbox" id="libGroup" aria-describedby="libGroupHelp"> 이어서 전한 것 묶기<span class="sr" id="libGroupHelp">같은 제목을 며칠 사이로 이어서 여러 모임에 전했으면 한 줄로 묶어요</span></label>
+          <label class="sel" id="libSortWrap"><span class="sr">정렬</span><select id="libSort"><option value="recent">최근 순</option><option value="abc">가나다 순</option><option value="count">많이 한 순</option><option value="sim">비슷한 제목끼리</option></select></label>
+        </div>
+      </div>
+      <div id="libOut"></div>
+    </section>
+
+    <section class="view" id="v-topics" aria-labelledby="h-top" hidden>
+      <div id="topicList0" class="vstack">
+        <header class="vhead">
+          <div><h1 id="h-top">말씀 · 주제별</h1><p class="lead">원고 내용에서 뽑은 주제와 성경 인물이에요. 제목이 같은 말씀은 한 번으로 셉니다.</p></div>
+          <div class="search"><span class="ic" data-ic="search"></span><input type="search" id="qTop" placeholder="주제나 제목 찾기" aria-label="주제 찾기" autocomplete="off"></div>
+        </header>
+        <div class="toolbar">
+          <div class="chips" id="topSecs" aria-label="구분"></div>
+          <div class="tools"><div class="seg" aria-label="말씀 보기"><button type="button" data-golib="date">연도별</button><button type="button" data-golib="title">제목별</button><button type="button" data-golib="ref">본문별</button><button type="button" aria-pressed="true">주제별</button></div><div class="seg" id="topMode" aria-label="묶는 기준"><button type="button" data-tm="topic">주제</button><button type="button" data-tm="person">성경 인물</button></div><label class="sel"><span class="sr">연도</span><select id="topYear"></select></label></div>
+        </div>
+        <div id="topOut"></div>
+      </div>
+      <div id="topicOne" class="vstack" hidden></div>
+    </section>
+
+    <section class="view" id="v-add" aria-labelledby="h-add" hidden>
+      <header class="vhead"><div><h1 id="h-add">원고 넣기</h1><p class="lead">한글이나 워드 원고를 넣으면 날짜, 모임, 제목, 본문, 주제를 알아서 뽑아요.</p></div></header>
+      <label class="drop" id="drop" for="files">
+        <svg class="dropart" viewBox="0 0 220 120" aria-hidden="true">
+          <ellipse cx="110" cy="108" rx="78" ry="7" fill="#2b2540" opacity=".06"/>
+          <rect x="44" y="18" width="62" height="82" rx="10" fill="#dcf3e7" transform="rotate(-8 75 59)"/>
+          <rect x="114" y="18" width="62" height="82" rx="10" fill="#fde4d6" transform="rotate(8 145 59)"/>
+          <rect x="78" y="10" width="64" height="88" rx="10" fill="#fff" stroke="#d9d0f1" stroke-width="2"/>
+          <path d="M92 32h36M92 44h36M92 56h24" stroke="#b9a2ec" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="132" cy="80" r="15" fill="#6d55c8"/><path d="M132 87V73m-6 6 6-6 6 6" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <b><span class="dk">한글·워드 원고를 여기에 끌어다 놓으세요</span><span class="mb">한글·워드 원고를 골라 주세요</span></b>
+        <span>한글(.hwp, .hwpx)과 워드(.docx)를 섞어서 여러 개 한 번에 넣을 수 있어요.</span>
+        <span class="btn primary">파일 고르기</span>
+        <input type="file" id="files" accept=".hwp,.hwpx,.docx,.doc" multiple>
+      </label>
+      <div class="folderway">
+        <label class="btn" id="folderBtn" hidden>폴더째 고르기<input type="file" id="folder" webkitdirectory multiple hidden></label>
+        <ol class="steps3"><li>Mac Finder에서 OneDrive의 <b>말씀</b> 폴더를 찾아요.</li><li>폴더를 통째로 위 칸에 끌어다 놓거나 '폴더째 고르기'를 눌러요. 하위 폴더까지 한글·워드 파일만 골라 읽어요.</li><li>"N편이 채워지고, 새로 N편"을 확인하고 저장해요. 잘못 넣었으면 바로 되돌릴 수 있어요.</li></ol>
+      </div>
+      <section class="card addstat" id="addStat" aria-labelledby="h-addstat" hidden></section>
+      <p class="fillnote static" id="addNote" hidden></p>
+      <div id="pending"></div>
+      <p class="hint center">OneDrive 말씀 폴더의 새 원고는 날짜가 지나면 매일 아침 이름으로 먼저 들어와요.</p>
+      <section class="card backup" aria-labelledby="h-bk">
+        <div><h2 id="h-bk">백업</h2><p class="hint">기록은 내 데이터베이스(Supabase)에 있어요. 가끔 내려받아 두면 안심이에요. 엑셀 파일은 엑셀이나 넘버스에서 바로 열려요.</p></div>
+        <div class="actions"><button type="button" class="btn" id="bkCsv">엑셀로 내려받기</button><button type="button" class="btn" id="bkJson">전체 백업 내려받기</button><label class="btn ghost" for="bkIn">백업 파일 가져오기</label><input type="file" id="bkIn" accept=".json,application/json" hidden><span class="msg" id="bkMsg"></span></div>
+      </section>
+      <section class="card trash" id="trashCard" aria-labelledby="h-trash" hidden>
+        <div><h2 id="h-trash">최근 지운 원고</h2><p class="hint">지운 원고는 저장소에 그대로 남아 Mac과 아이폰 어디서나 되살릴 수 있어요. 매일 가져오기로 다시 들어오지도 않아요.</p></div>
+        <div id="trashList"></div>
+      </section>
+    </section>
+  </main>
+</div>
+
+<nav class="tabbar" id="tabbar" aria-label="메뉴"></nav>
+
+<div class="scrim" id="scrim" hidden></div>
+<div class="readmode" id="readMode" role="dialog" aria-modal="true" aria-label="크게 읽기" tabindex="-1" hidden></div>
+<aside class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sTitle" hidden>
+  <div class="sheetbar"><button type="button" class="iconbtn" id="sClose" aria-label="닫기"><span class="ic" data-ic="close"></span></button><span id="sCrumb"></span><button type="button" class="btn ghost small" id="sEdit">고치기</button></div>
+  <div class="sheetbody" id="sBody"></div>
+</aside>
+
+
+<script src="hwptext.js"></script>
+<script src="extract.js"></script>
+<script src="search.js"></script>
+<script src="config.js"></script>
+<script src="supabase.min.js"></script>
+<script src="supa.js"></script>
+</body>
+</html>

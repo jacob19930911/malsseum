@@ -1,0 +1,16 @@
+.gate{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:24px;background:linear-gradient(160deg,#f3effc,#fdf4ee)}
+.gate[hidden]{display:none}
+.gate .gbox{width:100%;max-width:400px;background:#fff;border-radius:24px;box-shadow:0 10px 40px rgba(60,40,120,.12);padding:32px 28px;display:flex;flex-direction:column;gap:16px}
+.gate .glogo{display:flex;align-items:center;gap:12px}.gate .glogo svg{width:44px;height:44px}
+.gate h1{margin:0;font-size:22px;font-weight:750;color:#2a2545}
+.gate form{display:flex;flex-direction:column;gap:12px}
+.gate label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:700;color:#4d4766}
+.gate input{font:inherit;font-size:17px;min-height:48px;padding:0 14px;border-radius:12px;border:1.5px solid #d9d3ee;background:#faf9fe;color:#2a2545}
+.gate input:focus{outline:3px solid #b9a8f0;border-color:#6b55d9}
+.gate .gbtn{font:inherit;font-size:17px;font-weight:700;min-height:50px;border-radius:14px;border:0;background:#5b45cf;color:#fff;cursor:pointer}
+.gate .gbtn:disabled{opacity:.6}
+.gate .glink{font:inherit;font-size:15px;background:none;border:0;color:#4a35c0;text-decoration:underline;cursor:pointer;padding:6px;align-self:center}
+.gate .gmsg{margin:0;font-size:15px;line-height:1.6;color:#4d4766;min-height:1.6em}.gate .gmsg.bad{color:#b3261e}
+.gate .gnote{margin:0;font-size:13px;line-height:1.6;color:#6e6887}
+.side .logout{margin-top:10px;align-self:stretch}
+.gate .gapp{margin:0 0 2px;font-size:14px;font-weight:700;color:#6b55d9;letter-spacing:.02em}.gate .glogo svg{flex:none}
