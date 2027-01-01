@@ -14,3 +14,8 @@
 .gate .gnote{margin:0;font-size:13px;line-height:1.6;color:#6e6887}
 .side .logout{margin-top:10px;align-self:stretch}
 .gate .gapp{margin:0 0 2px;font-size:14px;font-weight:700;color:#6b55d9;letter-spacing:.02em}.gate .glogo svg{flex:none}
+
+/* 인터넷 상태 (인터넷이 없을 때, 보낼 것이 있을 때만 보임) */
+.netbadge{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:60;max-width:calc(100% - 28px);padding:9px 16px;border-radius:999px;background:#fff7e6;color:#6b4a12;border:1px solid #f1dcb0;font:500 13.5px/1.35 Pretendard,system-ui,sans-serif;box-shadow:0 6px 20px rgba(80,60,20,.12);text-align:center}
+.netbadge[hidden]{display:none}
+@media (max-width:860px){.netbadge{bottom:calc(76px + env(safe-area-inset-bottom));font-size:12.5px;padding:7px 13px}}
